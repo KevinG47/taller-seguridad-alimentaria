@@ -1,0 +1,2 @@
+FROM jupyter/pyspark-notebook:latest
+RUN pip install pdfplumber tabula-py dbfread "numpy<2.0"

@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  jupyter-spark:
+    build: 
+      context: .
+      dockerfile: Dockerfile.jupyter
+    ports:
+      - "8888:8888"
+      - "4040:4040"
+    volumes:
+      - ./notebooks:/home/jovyan/work
+      - ./datos_dane:/home/jovyan/datos_dane
+      - ./resultados:/home/jovyan/resultados
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+    command: start-notebook.sh --NotebookApp.token=''
